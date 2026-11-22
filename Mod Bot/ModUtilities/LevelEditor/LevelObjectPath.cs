@@ -8,7 +8,7 @@
         public readonly string ModName, FolderName, ObjectName;
 
         /// <summary>
-        /// Path to an object
+        /// Path to object
         /// </summary>
         /// <param name="modName">The name of the mod adding the object</param>
         /// <param name="objectName">The name of the object</param>
@@ -20,7 +20,7 @@
         }
 
         /// <summary>
-        /// Path to an object
+        /// Path to object
         /// </summary>
         /// <param name="modName">The name of the mod adding the object</param>
         /// <param name="folderName">The name of subfolder</param>

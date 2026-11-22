@@ -1,25 +1,35 @@
 ManifestFileVersion: 0
 UnityVersion: 6000.3.13f1
-CRC: 3902176361
+CRC: 2590407868
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: a511666d5ea39b30b4997477649f9028
+    Hash: 8c975996af9ce64c7bc7ba7a1071e401
   TypeTreeHash:
     serializedVersion: 2
-    Hash: ab9db7ef39de56a4071835bda246c486
+    Hash: 7f0992bd404fc156fc2f023f1915f658
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: d6e676bdcc4128a582adbf0003ff288d
+    Hash: 6551b65ff9f2d9f89db4c4e3c9dc346c
 HashAppended: 0
 ClassTypes:
 - Class: 1
   Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
 - Class: 21
+  Script: {instanceID: 0}
+- Class: 23
   Script: {instanceID: 0}
 - Class: 28
   Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
 - Class: 48
+  Script: {instanceID: 0}
+- Class: 65
   Script: {instanceID: 0}
 - Class: 74
   Script: {instanceID: 0}
@@ -165,6 +175,7 @@ Assets:
 - Assets/Prefabs/ModBotOptions/ModBotOptionsSingleButton.prefab
 - Assets/Prefabs/Canvas.prefab
 - Assets/Prefabs/ModOptions/InputField.prefab
+- Assets/Prefabs/Error.prefab
 - Assets/Prefabs/ModOptions/Button.prefab
 - Assets/Prefabs/UpgradeScreenButtons/NextPageButton.prefab
 - Assets/Prefabs/ModOptions/Slider.prefab

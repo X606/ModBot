@@ -1262,14 +1262,14 @@
         </member>
         <member name="M:ModLibrary.LevelEditor.LevelObjectPath.#ctor(System.String,System.String)">
             <summary>
-            Path to an object
+            Path to object
             </summary>
             <param name="modName">The name of the mod adding the object</param>
             <param name="objectName">The name of the object</param>
         </member>
         <member name="M:ModLibrary.LevelEditor.LevelObjectPath.#ctor(System.String,System.String,System.String)">
             <summary>
-            Path to an object
+            Path to object
             </summary>
             <param name="modName">The name of the mod adding the object</param>
             <param name="folderName">The name of subfolder</param>

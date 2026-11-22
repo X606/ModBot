@@ -11,6 +11,7 @@ namespace InternalModBot
         [HarmonyPatch(nameof(LevelEditorObjectPlacementManager.PlaceObjectInLevelRoot))]
         static bool PlaceObjectInLevelRoot_Prefix(LevelEditorObjectPlacementManager __instance, ref ObjectPlacedInLevel __result, LevelObjectEntry objectPlacedLevelObjectEntry, Transform levelRoot)
         {
+            bool hasModName = false;
             bool isMissingObject = false;
             string modName = null;
             string path = objectPlacedLevelObjectEntry.PathUnderResources;
@@ -30,7 +31,12 @@ namespace InternalModBot
             {
                 if (CustomLevelEditorManager.IsPathToCustomObject(path))
                 {
-                    modName = path.Split('/')[3];
+                    string[] pathSplit = path.Split('/');
+                    if (pathSplit.Length > 4)
+                    {
+                        modName = pathSplit[3];
+                        hasModName = true;
+                    }
                 }
                 else
                 {
@@ -54,9 +60,18 @@ namespace InternalModBot
             objectPlacedInLevel.LevelObjectEntry = objectPlacedLevelObjectEntry;
             if (isMissingObject)
             {
-                string description = $"This object requires \"{modName}\" installed and enabled.\n\n" +
-                    $"Try installing the mod or ask around in the discord on how you fix this.\n\n" +
-                    $"Object path: \"{path}\"";
+                string description;
+                if (hasModName)
+                {
+                    description = $"This object requires \"{modName}\" installed and enabled.\n\n" +
+                        $"Try installing the mod or asking around in the discord on how you fix this.\n\n" +
+                        $"Full path: \"{path}\"";
+                }
+                else
+                {
+                    description = $"Unknown object: \"{path}\"\n\n" +
+                        $"Try asking around in the discord on how you fix this.";
+                }
 
                 LevelEditorComponentDescription levelEditorComponentDescription = objectPlacedInLevel.gameObject.AddComponent<LevelEditorComponentDescription>();
                 levelEditorComponentDescription.Description = description;

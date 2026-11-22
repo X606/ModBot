@@ -1,4 +1,5 @@
-﻿using System;
+﻿using InternalModBot;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -36,7 +37,7 @@ namespace ModLibrary.LevelEditor
         {
             if (s_hasInitialized) return;
 
-            AddObjectAndTexture(new LevelObjectPath(null, "TempObject"), new GameObject("CustomLevelEditorObject").transform, null, null); // todo: replace it with something better
+            addDummyObject();
 
             s_hasInitialized = true;
         }
@@ -189,7 +190,7 @@ namespace ModLibrary.LevelEditor
 
             ensureContainerIsPresent();
 
-            GameObject gameObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            GameObject gameObject = InternalAssetBundleReferences.ModBot.InstantiateObject("Error");
             gameObject.name = "MissingObject";
             gameObject.transform.SetParent(s_objectContainer);
 
@@ -236,6 +237,15 @@ namespace ModLibrary.LevelEditor
             gameObject.SetActive(false);
             UnityEngine.Object.DontDestroyOnLoad(gameObject);
             s_objectContainer = gameObject.transform;
+        }
+
+        private static void addDummyObject()
+        {
+            GameObject dummyObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            dummyObject.name = "DummyObject";
+            dummyObject.AddComponent<LevelEditorComponentDescription>().Description = "Just a dummy object that makes the mods folder visible ;)";
+            dummyObject.AddComponent<LevelEditorDisableRendererAndCollision>();
+            AddObjectAndTexture(new LevelObjectPath(null, "DummyObject"), dummyObject.transform, Resources.Load<Texture2D>("Prefabs/LevelObjects/Primitives/CubeFlat"), null);
         }
     }
 }
