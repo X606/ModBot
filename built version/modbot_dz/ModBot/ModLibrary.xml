@@ -1208,6 +1208,23 @@
             <param name="key">The key associated with the value you want to load</param>
             <returns>The loading value</returns>
         </member>
+        <member name="T:ModLibrary.CommandLineArguments">
+            <summary>
+            Stores game launch options
+            </summary>
+        </member>
+        <member name="F:ModLibrary.CommandLineArguments.NO_MODS">
+            <summary>
+            Launches Mod-Bot without mods
+            </summary>
+        </member>
+        <member name="M:ModLibrary.CommandLineArguments.HasOption(System.String)">
+            <summary>
+            Was the game launched with specified option?
+            </summary>
+            <param name="option"></param>
+            <returns></returns>
+        </member>
         <member name="T:ModLibrary.CameraManager">
             <summary>
             Optimal way of getting camera instances

@@ -23,6 +23,8 @@ namespace InternalModBot
                 return;
             }
 
+            CommandLineArguments.Initialize();
+
             // Make sure the mods folder does exist
             string modsDirectory = AssetLoader.GetModsFolderDirectory();
             if (!Directory.Exists(modsDirectory))

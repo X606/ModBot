@@ -55,6 +55,11 @@ namespace InternalModBot
         /// </summary>
         public void Initialize()
         {
+            if (CommandLineArguments.HasOption(CommandLineArguments.NO_MODS))
+            {
+                debug.Log("Mod loading disabled!", Color.yellow);
+                return;
+            }
             ReloadMods();
         }
 
@@ -69,6 +74,8 @@ namespace InternalModBot
         /// </summary>
         public void ReloadMods()
         {
+            if (CommandLineArguments.HasOption(CommandLineArguments.NO_MODS)) return;
+
             Stopwatch stopwatch = Stopwatch.StartNew();
 
             List<ModLoadError> errors = new List<ModLoadError>();
@@ -96,6 +103,8 @@ namespace InternalModBot
         /// </summary>
         public void LoadNewMods(List<string> loadOnly = null)
         {
+            if (CommandLineArguments.HasOption(CommandLineArguments.NO_MODS)) return;
+
             List<ModLoadError> errors = new List<ModLoadError>();
 
             loadNewMods(loadOnly, ref errors);

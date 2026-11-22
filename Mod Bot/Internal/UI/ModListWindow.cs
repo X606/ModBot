@@ -313,7 +313,7 @@ namespace InternalModBot
 
         private void setElementsInteractable(bool value)
         {
-            _getMoreModsButton.interactable = value;
+            _getMoreModsButton.interactable = value && !CommandLineArguments.HasOption(CommandLineArguments.NO_MODS);
             _reloadListButton.interactable = value;
             _searchBox.interactable = value;
             _sortDropdown.interactable = value;

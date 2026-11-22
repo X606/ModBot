@@ -38,6 +38,7 @@
     <Compile Include="AssetBundleInfo.cs" />
     <Compile Include="AssetLoader.cs" />
     <Compile Include="DataSaver.cs" />
+    <Compile Include="Internal\CommandLineArguments.cs" />
     <Compile Include="Internal\ModBotUnloader.cs" />
     <Compile Include="Internal\Patches\ErrorWindow_Patch.cs" />
     <Compile Include="Internal\Patches\GameFlowManager_Patch.cs" />
