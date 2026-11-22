@@ -88,7 +88,7 @@ protected override void CreateSettingsWindow(ModOptionsWindowBuilder builder)
 ```
 
 Once you have something you're ready to test ingame, compile the mod by right clicking on your mods solution and clicking build
-[!build mod](https://github.com/X606/ModBot/blob/master/Documentation/Images/Build.png?raw=true)
+![build mod](https://github.com/X606/ModBot/blob/master/Documentation/Images/Build.png?raw=true)
 
 Then create a new folder in your mods folder in your clone drone files (see above to find them). And copy the output dll from building your mod into it.
 
